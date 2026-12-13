@@ -178,7 +178,7 @@ html,body{height:100%;background:#15152a;overflow:hidden;font-family:'Gaegu','Ju
 <div class="cd" data-on="K12:5.76" data-off="K12:6.51">3</div><div class="cd" data-on="K12:6.56" data-off="K12:7.35">2</div><div class="cd" data-on="K12:7.4" data-off="S12:0">1</div>
 <div class="win" data-on="S12:0.1"><div class="bigw">¡La capital!</div><div class="sub">Lima es la capital de Perú. · ¡Hasta la próxima!</div></div></section>
 <div id="cap"></div>
-<div id="credit">그래픽: 직접 제작한 SVG·CSS 일러스트(외부 이미지 없음, 저작권 이슈 없음) · 음성: ElevenLabs 합성 음성(Chris 한국어 / Chris Latin American Spanish) · 교재: Gramática de uso del español C1-C2 (학습용 요약)</div>
+<div id="credit">그래픽: 직접 제작한 SVG·CSS 일러스트(외부 이미지 없음, 저작권 이슈 없음) · 음성: ElevenLabs 합성 음성(한국어 / 스페인어 원어민) · 교재: Gramática de uso del español C1-C2 (학습용 요약)</div>
 <div id="bar"><i></i></div>
 <div id="btns"><button id="bPrev">◀ 이전</button><button id="bPlay">⏸ 일시정지</button><button id="bNext">다음 ▶</button><button id="bSpd">1x</button></div>
 <div id="start"><h1>쎄우노·쎄도스 문법 <span>1강</span><br>성이 뜻을 바꾸는 명사</h1><p>후안샘 &amp; Chris 의 3D 노트 강의 (샘플 · 약 6분 30초)</p><button id="go">▶ 시작하기</button><small>소리가 나옵니다. 화면을 크게 켜고 이어폰을 준비하세요. 이전/다음 버튼으로 장면을 건너뛸 수 있어요.</small></div>
@@ -218,7 +218,10 @@ function sync(cur){
  document.querySelector('#bar i').style.width=(100*pos/tot)+'%';
 }
 let confettiDone=false;
-function tick(){sync(au.currentTime||0);if(ORD[ci]=='S12'&&au.currentTime>.1&&!confettiDone){confettiDone=true;confetti()}requestAnimationFrame(tick)}
+let RENDER=/[?&]render=1/.test(location.search),rcur=0,rt0=null;
+const GAP=.35,LEAD=.8,STARTS=[];(()=>{let t=LEAD;ORD.forEach(k=>{STARTS.push(t);t+=D.dur[k]+GAP});STARTS.push(t+1.6)})();
+function rloop(){if(rt0===null)rt0=performance.now();const g=(performance.now()-rt0)/1000;let i=0;if(g>=STARTS[0]){for(i=0;i<ORD.length-1&&g>=STARTS[i+1];i++);}ci=i;rcur=Math.max(0,Math.min(g-STARTS[i],D.dur[ORD[i]]));if(g<STARTS[0]){ci=0;rcur=-1}window.__g=g;requestAnimationFrame(rloop)}
+function tick(){const c=RENDER?rcur:(au.currentTime||0);sync(c);if(ORD[ci]=='S12'&&c>.1&&!confettiDone){confettiDone=true;confetti()}requestAnimationFrame(tick)}
 function confetti(){const cols=['#2f7be0','#e5457f','#ffcf3f','#34c38f','#9b6bff'];for(let i=0;i<90;i++){const c=document.createElement('div');c.className='conf';c.style.cssText=`left:${Math.random()*1280}px;top:-30px;background:${cols[i%5]};animation-delay:${Math.random()*.8}s;animation-duration:${2+Math.random()*1.5}s`;st.appendChild(c);setTimeout(()=>c.remove(),5000)}}
 function load(i,play=true){ci=i;confettiDone=false;au.src='audio/'+ORD[i]+'.mp3';au.playbackRate=spd;au.currentTime=0;if(play){playing=true;au.play().catch(()=>{});}document.getElementById('bPlay').textContent=playing?'⏸ 일시정지':'▶ 재생'}
 au.addEventListener('ended',()=>{clearTimeout(timer);if(ci<ORD.length-1)timer=setTimeout(()=>load(ci+1),350/spd);else{playing=false;document.getElementById('bPlay').textContent='↺ 다시 보기'}});
@@ -229,6 +232,7 @@ document.getElementById('bNext').onclick=()=>jumpScene(1);document.getElementByI
 document.getElementById('bSpd').onclick=function(){spd=spd==1?1.25:spd==1.25?.8:1;this.textContent=spd+'x';au.playbackRate=spd};
 document.getElementById('bar').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();const f=(e.clientX-r.left)/r.width;let tot=0;ORD.forEach(k=>tot+=D.dur[k]+.35);let t=f*tot;for(let i=0;i<ORD.length;i++){const d=D.dur[ORD[i]]+.35;if(t<d||i==ORD.length-1){clearTimeout(timer);load(i,true);au.addEventListener('loadedmetadata',function f2(){au.currentTime=Math.min(t,D.dur[ORD[i]]-.1);au.removeEventListener('loadedmetadata',f2)});break}t-=d}};
 addEventListener('keydown',e=>{if(e.code=='Space'){e.preventDefault();document.getElementById('bPlay').click()}if(e.code=='ArrowRight')jumpScene(1);if(e.code=='ArrowLeft')jumpScene(-1)});
+if(RENDER){document.getElementById('start').style.display='none';document.getElementById('bar').style.display='none';window.__go=()=>{rt0=null;rloop()}}
 sync(0);tick();
-window.__dbg={load,sync,get ci(){return ci},au};
+window.__starts=STARTS;window.__dbg={load,sync,get ci(){return ci},au};
 </script></body></html>
