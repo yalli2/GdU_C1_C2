@@ -1,0 +1,98 @@
+{
+ "city_lima": {
+  "file": "city_lima.jpg",
+  "label": "리마",
+  "author": "Hector Becerra",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Lima_Peru_City_Skyline_San_Isidro_2013.jpg",
+  "title": "File:Lima Peru City Skyline San Isidro 2013.jpg"
+ },
+ "money": {
+  "file": "money.jpg",
+  "label": "돈",
+  "author": "Avij (talk · contribs)",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Euro_coins_and_banknotes_(cropped).jpg",
+  "title": "File:Euro coins and banknotes (cropped).jpg"
+ },
+ "tree_apple": {
+  "file": "tree_apple.jpg",
+  "label": "사과나무",
+  "author": "W.carter",
+  "license": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Tree_with_red_apples_in_Barkedal_4.jpg",
+  "title": "File:Tree with red apples in Barkedal 4.jpg"
+ },
+ "fruit_apple": {
+  "file": "fruit_apple.jpg",
+  "label": "사과",
+  "author": "Abhijit Tembhekar from Mumbai, India",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Red_Apple.jpg",
+  "title": "File:Red Apple.jpg"
+ },
+ "fruit_cherry": {
+  "file": "fruit_cherry.jpg",
+  "label": "체리",
+  "author": "Benjamint444, edited by Fir0002",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Cherry_Stella444.jpg",
+  "title": "File:Cherry Stella444.jpg"
+ },
+ "fruit_orange": {
+  "file": "fruit_orange.jpg",
+  "label": "오렌지",
+  "author": "Ivar Leidus",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Oranges_-_whole-halved-segment.jpg",
+  "title": "File:Oranges - whole-halved-segment.jpg"
+ },
+ "tree_cherry": {
+  "file": "tree_cherry.jpg",
+  "label": "벚나무",
+  "author": "掬茶",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Rail_tracks_and_cherry_trees_in_Ashino_Park.jpg",
+  "title": "File:Rail tracks and cherry trees in Ashino Park.jpg"
+ },
+ "tree_almond": {
+  "file": "tree_almond.jpg",
+  "label": "아몬드나무",
+  "author": "Frank Schulenburg",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Almond_Blossom_in_Butte_County_(2025)-104A8325.jpg",
+  "title": "File:Almond Blossom in Butte County (2025)-104A8325.jpg"
+ },
+ "fruit_almond": {
+  "file": "fruit_almond.jpg",
+  "label": "아몬드",
+  "author": "Ivar Leidus",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Almonds_-_in_shell,_shell_cracked_open,_shelled,_blanched.jpg",
+  "title": "File:Almonds - in shell, shell cracked open, shelled, blanched.jpg"
+ },
+ "log": {
+  "file": "log.jpg",
+  "label": "통나무",
+  "author": "Radomianin",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Pine_log_cross-sections,_Teutendorf,_2016-09-17.jpg",
+  "title": "File:Pine log cross-sections, Teutendorf, 2016-09-17.jpg"
+ },
+ "firewood": {
+  "file": "firewood.jpg",
+  "label": "장작",
+  "author": "Mobius",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Stack_of_firewood.jpg",
+  "title": "File:Stack of firewood.jpg"
+ },
+ "walnut": {
+  "file": "walnut.jpg",
+  "label": "호두",
+  "author": "George Chernilevsky",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Juglans_regia_2009_G2.jpg",
+  "title": "File:Juglans regia 2009 G2.jpg"
+ }
+}
